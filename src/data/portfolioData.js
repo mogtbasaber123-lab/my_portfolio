@@ -23,6 +23,14 @@ export const portfolioData = {
   // Profile picture path
   profileImageUrl: "/assets/images/profile.png",
 
+  // GIF Illustrations
+  illustrations: {
+    heroCodingGif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnZmbmgyOHpvdXVzdzNqYTVxOHI3bnhxbWc3Mmgyc2VucmRmbnptNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L1R1tvI9svkIWwpVYr/giphy.gif",
+    mobileDevGif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTR0NGhhaGphazlyeDFiNjRmbTExOTNhdGRoN2F2eXJmZHlnOTNpaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3pZipqyo1EsKhf3O1u/giphy.gif",
+    readingGif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHdpeWV2bnB6MGRzNzM0amJzeTFmZm9wNzgxbmsyeWR4eDF5NWxoaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKSjRrfIPjeiVyM/giphy.gif",
+    contactRocketGif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWNnMXhhOW1mbXlqZ3l2MDF3OWs4OWFqOW5wNXJtMmE2cXZ0aDlnMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/tXL4FHPSnVJ0A/giphy.gif",
+  },
+
   // Quick stats
   projectsCompleted: 2,
   technologiesLearned: 5,

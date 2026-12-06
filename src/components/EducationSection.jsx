@@ -14,10 +14,22 @@ export const EducationSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-accent text-xs font-semibold uppercase tracking-wider mb-3">
-            Academic Background
+        <div className="text-center max-w-3xl mx-auto mb-16 relative">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-accent text-xs font-semibold uppercase tracking-wider mb-3 shadow-glow">
+            <span>Academic Background</span>
           </div>
+
+          {/* Animated Mobile Dev GIF Sticker */}
+          {portfolioData.illustrations?.mobileDevGif && (
+            <div className="absolute -top-8 left-6 w-12 h-12 hidden sm:block">
+              <img
+                src={portfolioData.illustrations.mobileDevGif}
+                alt="Mobile Dev GIF"
+                className="w-full h-full object-contain rounded-xl"
+              />
+            </div>
+          )}
+
           <h2 className="text-3xl sm:text-4xl font-bold text-textPrimary tracking-tight">
             Education Journey
           </h2>
