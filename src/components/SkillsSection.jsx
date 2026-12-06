@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Smartphone, Code, GitBranch, MessageSquare, Info } from 'lucide-react';
+import { Smartphone, Code, GitBranch, MessageSquare, Info, Layers } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { FlutterArchitectureTree } from './FlutterArchitectureTree';
 
 const iconMap = {
   Smartphone: Smartphone,
@@ -21,19 +22,28 @@ export const SkillsSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-accent text-xs font-semibold uppercase tracking-wider mb-3">
-            Proficiency Overview
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-accent text-xs font-semibold uppercase tracking-wider mb-3 shadow-glow">
+            <Layers className="w-3.5 h-3.5 text-secondary" />
+            <span>Engineering Discipline & Architecture</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-textPrimary tracking-tight">
-            Technical & Soft Skills
+            Technical Stack & Capabilities
           </h2>
           <p className="mt-4 text-textSecondary text-sm sm:text-base">
-            Hover or tap on any skill card to expand its technical overview & experience details.
+            Exploring mobile engineering layers, state management, and core software design principles.
           </p>
         </div>
 
-        {/* Skills Cards Grid */}
+        {/* 1. Interactive Flutter Architecture Tree (Replaces generic percentage bars) */}
+        <FlutterArchitectureTree />
+
+        {/* 2. Skills Cards Grid */}
+        <div className="mt-16 text-center mb-8">
+          <h3 className="text-xl font-bold text-textPrimary">Core Engineering Pillars</h3>
+          <p className="text-xs text-textSecondary mt-1">Tap any card to view detailed engineering scope.</p>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {portfolioData.skills.map((skill) => {
             const IconComponent = iconMap[skill.iconName] || Code;
@@ -58,41 +68,22 @@ export const SkillsSection = () => {
                         {skill.name}
                       </h3>
                       <span className="text-xs font-semibold text-secondary">
-                        {skill.levelTag}
+                        {skill.levelTag} Scope
                       </span>
                     </div>
                   </div>
-                  <span className="text-lg font-bold text-accent">
-                    {skill.proficiency}%
-                  </span>
                 </div>
 
-                {/* Progress Bar Container */}
-                <div className="w-full h-3 rounded-full bg-surface-light/60 overflow-hidden border border-accent/20 p-0.5 mb-3">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-primary via-accent to-secondary transition-all duration-1000"
-                    style={{ width: `${skill.proficiency}%` }}
-                  />
-                </div>
-
-                {/* Click / Tap Revealed Description Drawer */}
-                <div
-                  className={`overflow-hidden transition-all duration-300 ${
-                    isSelected
-                      ? 'max-h-40 opacity-100 mt-4 pt-3 border-t border-accent/20'
-                      : 'max-h-0 opacity-0'
-                  }`}
-                >
-                  <div className="flex items-start gap-2 text-xs text-textSecondary leading-relaxed">
-                    <p>{skill.description}</p>
-                  </div>
-                </div>
+                {/* Description Text */}
+                <p className="text-xs text-textSecondary leading-relaxed mb-3">
+                  {skill.description}
+                </p>
 
                 {/* Hint Indicator */}
-                <div className="flex items-center justify-between text-[11px] font-medium text-textMuted pt-1 group-hover:text-accent">
+                <div className="flex items-center justify-between text-[11px] font-medium text-textMuted pt-2 border-t border-accent/10 group-hover:text-accent">
                   <span className="flex items-center gap-1">
-                    <Info className="w-3 h-3" />
-                    <span>Click or tap to toggle details</span>
+                    <Info className="w-3 h-3 text-secondary" />
+                    <span>Clean Code & SOLID Compliant</span>
                   </span>
                 </div>
 

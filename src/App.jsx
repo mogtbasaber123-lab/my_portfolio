@@ -10,6 +10,7 @@ import { VolunteeringSection } from './components/VolunteeringSection';
 import { HobbiesSection } from './components/HobbiesSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { DeveloperCLIBar } from './components/DeveloperCLIBar';
 
 export function App() {
   const [activeSection, setActiveSection] = useState('hero');
@@ -99,6 +100,9 @@ export function App() {
 
         {/* 9. Contact Section */}
         <ContactSection />
+
+        {/* Floating Developer Interactive CLI Terminal Bar */}
+        <DeveloperCLIBar onNavigate={scrollToSection} />
 
         {/* Footer */}
         <Footer onScrollToTop={scrollToTop} />

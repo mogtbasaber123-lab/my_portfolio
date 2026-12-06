@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Home, ExternalLink, ArrowRight, Layers } from 'lucide-react';
+import { ShoppingBag, Home, ExternalLink, ArrowRight, Layers, Smartphone } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { GithubIcon } from './BrandIcons';
 import { ProjectDetailModal } from './ProjectDetailModal';
+import { FlutterPhoneSimulator } from './FlutterPhoneSimulator';
 
 const iconMap = {
   ShoppingBag: ShoppingBag,
@@ -17,26 +18,35 @@ export const ProjectsSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/30 text-secondary text-xs font-semibold uppercase tracking-wider mb-3">
-            Portfolio Showcase
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/30 text-secondary text-xs font-semibold uppercase tracking-wider mb-3 shadow-glow">
+            <Smartphone className="w-3.5 h-3.5 text-secondary" />
+            <span>Interactive Mobile Showcase</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-textPrimary tracking-tight">
             Featured Mobile Applications
           </h2>
           <p className="mt-4 text-textSecondary text-sm sm:text-base">
-            Real-world mobile apps built with clean architecture, state management, and modern UI/UX design.
+            Interact with live simulated Flutter app screens below, or click any project card to review engineering case studies.
           </p>
         </div>
 
-        {/* Projects Grid */}
+        {/* 1. Interactive Mobile Phone Sandbox */}
+        <FlutterPhoneSimulator />
+
+        {/* 2. Projects Showcase Grid */}
+        <div className="mt-16 text-center mb-10">
+          <h3 className="text-xl font-bold text-textPrimary">Engineering Case Studies</h3>
+          <p className="text-xs text-textSecondary mt-1">Click on any project to inspect BLoC architecture & technical solutions.</p>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {portfolioData.projects.map((project) => {
             const IconComponent = iconMap[project.iconName] || Layers;
             return (
               <div
                 key={project.id}
-                className="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                className="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between group cursor-pointer relative overflow-hidden hover:border-accent/50 transition-all duration-300"
                 onClick={() => setActiveProject(project)}
               >
                 <div>
@@ -63,7 +73,7 @@ export const ProjectsSection = () => {
                     {project.shortDescription}
                   </p>
 
-                  {/* Tech Tags */}
+                  {/* Tech Stack Chips */}
                   <div className="flex flex-wrap gap-2 mb-6">
                     {project.techStack.map((tech, i) => (
                       <span
@@ -79,7 +89,7 @@ export const ProjectsSection = () => {
                 {/* Footer Action Links */}
                 <div className="pt-4 border-t border-accent/15 flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 text-xs font-semibold text-accent group-hover:text-secondary">
-                    <span>View Architecture Details</span>
+                    <span>Inspect Case Study</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </span>
 
