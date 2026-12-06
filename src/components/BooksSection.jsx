@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, GraduationCap, Monitor, Lightbulb, Info } from 'lucide-react';
+import { BookOpen, GraduationCap, Monitor, Lightbulb, Info, BookmarkCheck } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { getAssetUrl } from '../utils/getAssetUrl';
 
@@ -24,19 +24,9 @@ export const BooksSection = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 relative">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-purple/10 border border-accent-purple/30 text-accent-purple text-xs font-semibold uppercase tracking-wider mb-3 shadow-glow">
+            <BookmarkCheck className="w-3.5 h-3.5 text-accent-purple" />
             <span>Continuous Learning</span>
           </div>
-
-          {/* Animated Reading GIF Sticker */}
-          {portfolioData.illustrations?.readingGif && (
-            <div className="absolute -top-8 right-6 w-12 h-12 hidden sm:block">
-              <img
-                src={portfolioData.illustrations.readingGif}
-                alt="Reading GIF"
-                className="w-full h-full object-contain rounded-xl"
-              />
-            </div>
-          )}
 
           <h2 className="text-3xl sm:text-4xl font-bold text-textPrimary tracking-tight">
             Books Read & Studied

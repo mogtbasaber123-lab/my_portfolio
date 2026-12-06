@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, ArrowRight, Mail, FolderCode, Layers, BookOpen, Sparkles, Terminal, User } from 'lucide-react';
+import { Download, ArrowRight, Mail, FolderCode, Layers, BookOpen, Sparkles, Terminal, User, Smartphone, Code } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, WhatsappIcon, FacebookIcon } from './BrandIcons';
 import { getAssetUrl } from '../utils/getAssetUrl';
@@ -9,18 +9,22 @@ export const HeroSection = ({ onExploreProjects, onContact }) => {
 
   return (
     <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Background Decorative GIF Glow & Orbs */}
+      {/* Background Decorative Gradient Glowing Orbs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-          {/* FIRST: Bio & Introduction Text (Rendered First for Both Desktop and Mobile) */}
+          {/* FIRST: Bio & Introduction Text (Rendered First on Both Desktop and Mobile) */}
           <div className="order-first lg:order-none lg:col-span-7 flex flex-col items-start space-y-6">
 
-            {/* Status Badge with Animated Sparkles & GIF Icon */}
+            {/* Flutter Status Badge with Local Flutter Logo */}
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-accent/30 text-accent text-xs font-semibold tracking-wide shadow-glow">
-              <Sparkles className="w-4 h-4 text-secondary animate-pulse" />
+              <img
+                src={getAssetUrl(portfolioData.techLogos.flutter)}
+                alt="Flutter Engine"
+                className="w-4 h-4 object-contain animate-pulse"
+              />
               <span>{portfolioData.title}</span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
             </div>
@@ -41,9 +45,32 @@ export const HeroSection = ({ onExploreProjects, onContact }) => {
               <p className="text-sm sm:text-base text-textSecondary">
                 {portfolioData.bioParagraph2}
               </p>
-              <p className="text-xs sm:text-sm text-textMuted italic border-l-2 border-accent/40 pl-4 py-1 bg-surface-light/20 rounded-r-lg">
+              <p className="text-xs sm:text-sm text-textMuted italic border-l-2 border-accent/40 pl-4 py-1.5 bg-surface-light/20 rounded-r-lg">
                 {portfolioData.bioParagraph3}
               </p>
+            </div>
+
+            {/* Floating Tech Stack Badges Bar */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-light/60 border border-accent/20 text-xs font-medium text-textPrimary">
+                <img src={getAssetUrl(portfolioData.techLogos.flutter)} alt="Flutter" className="w-4 h-4 object-contain" />
+                <span>Flutter 3.x</span>
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-light/60 border border-accent/20 text-xs font-medium text-textPrimary">
+                <img src={getAssetUrl(portfolioData.techLogos.dart)} alt="Dart" className="w-4 h-4 object-contain" />
+                <span>Dart</span>
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-light/60 border border-accent/20 text-xs font-medium text-textPrimary">
+                <img src={getAssetUrl(portfolioData.techLogos.firebase)} alt="Firebase" className="w-4 h-4 object-contain" />
+                <span>Firebase</span>
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-light/60 border border-accent/20 text-xs font-medium text-textPrimary">
+                <img src={getAssetUrl(portfolioData.techLogos.hive)} alt="Hive" className="w-4 h-4 object-contain" />
+                <span>Hive Cache</span>
+              </div>
             </div>
 
             {/* Action Buttons */}
@@ -120,10 +147,10 @@ export const HeroSection = ({ onExploreProjects, onContact }) => {
 
           </div>
 
-          {/* SECOND: Profile Image & Interactive Visual Showcase (Rendered Second) */}
+          {/* SECOND: Profile Frame & Flutter Visual Showcase (Rendered Second) */}
           <div className="order-last lg:order-none lg:col-span-5 flex flex-col items-center">
 
-            {/* View Switcher Tabs (Photo / Interactive Terminal) */}
+            {/* View Switcher Tabs (Profile Photo / Flutter Widget Inspector) */}
             <div className="flex items-center gap-2 p-1.5 rounded-2xl glass-panel border border-accent/20 mb-6">
               <button
                 onClick={() => setActiveTab('photo')}
@@ -145,16 +172,16 @@ export const HeroSection = ({ onExploreProjects, onContact }) => {
                     : 'text-textSecondary hover:text-textPrimary'
                 }`}
               >
-                <Terminal className="w-3.5 h-3.5" />
-                <span>Flutter IDE</span>
+                <Code className="w-3.5 h-3.5" />
+                <span>Flutter IDE Inspector</span>
               </button>
             </div>
 
-            {/* Main Interactive Display Container */}
+            {/* Main Display Container */}
             {activeTab === 'photo' ? (
               <div className="relative group">
                 {/* Outer Glow Halo */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-accent-purple rounded-3xl blur-xl opacity-40 group-hover:opacity-70 transition duration-500"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-accent-purple rounded-3xl blur-xl opacity-40 group-hover:opacity-70 transition duration-500" />
 
                 {/* Profile Glass Frame */}
                 <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl overflow-hidden glass-panel border-2 border-accent/30 shadow-2xl p-2 bg-surface/80">
@@ -165,48 +192,65 @@ export const HeroSection = ({ onExploreProjects, onContact }) => {
                   />
                 </div>
 
-                {/* Animated Developer Coding GIF Sticker */}
-                <div className="absolute -top-6 -left-6 glass-panel border border-accent/40 rounded-2xl p-2 shadow-2xl flex items-center gap-2 bg-surface/90 backdrop-blur-md animate-bounce-slow">
+                {/* Floating Glassmorphic Flutter Badge 1 (Top Left) */}
+                <div className="absolute -top-5 -left-5 glass-panel border border-accent/40 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2.5 bg-surface/90 backdrop-blur-md">
                   <img
-                    src={portfolioData.illustrations.heroCodingGif}
-                    alt="Developer Animated GIF"
-                    className="w-10 h-10 object-contain rounded-lg"
+                    src={getAssetUrl(portfolioData.techLogos.flutter)}
+                    alt="Flutter"
+                    className="w-6 h-6 object-contain"
                   />
-                  <span className="text-[11px] font-bold text-accent pr-1">Flutter Dev</span>
+                  <div>
+                    <span className="block text-[11px] font-bold text-textPrimary">Flutter Mobile</span>
+                    <span className="block text-[9px] text-accent font-semibold">Android & iOS</span>
+                  </div>
                 </div>
 
-                {/* Floating Status Pill */}
+                {/* Floating Glassmorphic BLoC Badge 2 (Bottom Left) */}
+                <div className="absolute -bottom-4 -left-4 glass-panel border border-accent/40 px-3 py-1.5 rounded-xl shadow-xl flex items-center gap-2 bg-surface/90 backdrop-blur-md">
+                  <span className="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse" />
+                  <span className="text-[10px] font-bold text-textPrimary">BLoC Clean Arch</span>
+                </div>
+
+                {/* Floating Status Pill (Bottom Right) */}
                 <div className="absolute -bottom-4 right-4 glass-panel border border-accent/40 px-4 py-2 rounded-2xl shadow-xl flex items-center gap-2 bg-surface/90">
                   <span className="w-3 h-3 rounded-full bg-emerald-500 animate-ping" />
                   <span className="text-xs font-bold text-textPrimary">Open to Opportunities</span>
                 </div>
               </div>
             ) : (
-              /* Interactive Flutter Dart Terminal Window */
+              /* Authentic Flutter Dart Code Inspector Canvas */
               <div className="w-full max-w-md glass-card rounded-2xl border border-accent/30 shadow-2xl overflow-hidden font-mono text-xs">
-                {/* macOS Window Controls Header */}
-                <div className="px-4 py-3 bg-surface-light/60 border-b border-accent/20 flex items-center justify-between">
+                {/* macOS Window Bar */}
+                <div className="px-4 py-3 bg-surface-light/70 border-b border-accent/20 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
                     <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
                     <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block" />
                   </div>
-                  <span className="text-[11px] text-textMuted font-sans font-medium">developer_profile.dart</span>
+                  <div className="flex items-center gap-1.5 text-textMuted text-[11px]">
+                    <Smartphone className="w-3.5 h-3.5 text-secondary" />
+                    <span>flutter_app.dart</span>
+                  </div>
                 </div>
 
-                {/* Code Body */}
-                <div className="p-5 space-y-2 text-textSecondary bg-surface/90 leading-relaxed overflow-x-auto">
-                  <p className="text-accent-purple font-semibold">class FlutterDeveloper &#123;</p>
-                  <p className="pl-4 text-secondary">final String name = <span className="text-emerald-400">"{portfolioData.developerName}"</span>;</p>
-                  <p className="pl-4 text-secondary">final String role = <span className="text-emerald-400">"Software Engineer"</span>;</p>
-                  <p className="pl-4 text-secondary">final List&lt;String&gt; tech = [</p>
-                  <p className="pl-8 text-amber-300">"Flutter", "Dart", "BLoC", "Clean Arch", "Hive"</p>
-                  <p className="pl-4 text-secondary">];</p>
-                  <p className="pl-4 text-textMuted italic">// Mission Statement</p>
-                  <p className="pl-4 text-accent">void buildMobileApps() &#123;</p>
-                  <p className="pl-8 text-textPrimary">print(<span className="text-emerald-400">"Crafting clean, high performance apps 🚀"</span>);</p>
+                {/* Flutter Dart Code Body */}
+                <div className="p-5 space-y-1.5 text-textSecondary bg-surface/95 leading-relaxed overflow-x-auto text-[11px]">
+                  <p className="text-accent-purple font-semibold">import <span className="text-emerald-400">'package:flutter/material.dart'</span>;</p>
+                  <p className="text-accent-purple font-semibold">import <span className="text-emerald-400">'package:flutter_bloc/flutter_bloc.dart'</span>;</p>
+                  <p className="text-textMuted italic pt-1">// Mogtaba Saber - Flutter Engineer Profile</p>
+                  <p className="text-secondary font-semibold">class PortfolioApp extends StatelessWidget &#123;</p>
+                  <p className="pl-4 text-accent">@override</p>
+                  <p className="pl-4 text-accent">Widget build(BuildContext context) &#123;</p>
+                  <p className="pl-8 text-amber-300">return MaterialApp(</p>
+                  <p className="pl-12 text-textPrimary">title: <span className="text-emerald-400">"{portfolioData.developerName}"</span>,</p>
+                  <p className="pl-12 text-textPrimary">theme: ThemeData.dark(),</p>
+                  <p className="pl-12 text-textPrimary">home: BlocProvider(</p>
+                  <p className="pl-16 text-textPrimary">create: (_) =&gt; MobileDevCubit()..loadProjects(),</p>
+                  <p className="pl-16 text-textPrimary">child: const HomeScreen(),</p>
+                  <p className="pl-12 text-textPrimary">),</p>
+                  <p className="pl-8 text-amber-300">);</p>
                   <p className="pl-4 text-accent">&#125;</p>
-                  <p className="text-accent-purple font-semibold">&#125;</p>
+                  <p className="text-secondary font-semibold">&#125;</p>
                 </div>
               </div>
             )}

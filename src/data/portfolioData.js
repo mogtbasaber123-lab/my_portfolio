@@ -4,13 +4,13 @@ export const portfolioData = {
 
   // Bio Paragraphs
   bioParagraph1:
-    "Software Engineering student & Flutter Developer passionate about building clean, high-performance mobile applications.",
+    "Software Engineering student & Flutter Developer passionate about building clean, high-performance mobile applications for Android & iOS.",
 
   bioParagraph2:
-    "Dedicated to turning academic theory into practical software solutions using Flutter and Dart. I pay close attention to UI/UX details, maintainable architecture, and writing efficient, readable code—backed by a solid foundation in software engineering principles and object-oriented programming.",
+    "Dedicated to turning academic software theory into production-ready mobile applications using Flutter & Dart. Focused on UI/UX precision, maintainable Clean Architecture (BLoC), and writing efficient code backed by strong object-oriented design principles.",
 
   bioParagraph3:
-    "Currently building hands-on mobile projects (including full-featured e-commerce interfaces) and sharpening my engineering skills. Open to Internship and Junior Flutter Developer opportunities to contribute to real-world products and grow within a collaborative tech team.",
+    "Currently building hands-on mobile applications (including full-featured e-commerce & real estate engines) and continuously sharpening my mobile engineering skills. Open to Internship and Junior Flutter Developer roles.",
 
   // Contacts & Links
   email: "mogtaba.mohammed.saber@gmail.com",
@@ -23,12 +23,13 @@ export const portfolioData = {
   // Profile picture path
   profileImageUrl: "/assets/images/profile.png",
 
-  // GIF Illustrations
-  illustrations: {
-    heroCodingGif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnZmbmgyOHpvdXVzdzNqYTVxOHI3bnhxbWc3Mmgyc2VucmRmbnptNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L1R1tvI9svkIWwpVYr/giphy.gif",
-    mobileDevGif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTR0NGhhaGphazlyeDFiNjRmbTExOTNhdGRoN2F2eXJmZHlnOTNpaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3pZipqyo1EsKhf3O1u/giphy.gif",
-    readingGif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHdpeWV2bnB6MGRzNzM0amJzeTFmZm9wNzgxbmsyeWR4eDF5NWxoaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKSjRrfIPjeiVyM/giphy.gif",
-    contactRocketGif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWNnMXhhOW1mbXlqZ3l2MDF3OWs4OWFqOW5wNXJtMmE2cXZ0aDlnMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/tXL4FHPSnVJ0A/giphy.gif",
+  // Official Flutter & Mobile Tech Logos (Local HD Assets)
+  techLogos: {
+    flutter: "/assets/images/Flutter.png",
+    dart: "/assets/images/Dart.png",
+    firebase: "/assets/images/Firebase.png",
+    hive: "/assets/images/Hive.png",
+    java: "/assets/images/Java.png",
   },
 
   // Quick stats
@@ -43,7 +44,7 @@ export const portfolioData = {
       institution: "Nile University",
       status: "Currently Pursuing",
       description:
-        "Specializing in Software Engineering principles, Algorithms, Data Structures, Object-Oriented Software Design, and Mobile Application Engineering.",
+        "Specializing in Software Engineering principles, Data Structures, Object-Oriented Design, Algorithms, and Mobile Application Engineering.",
       iconName: "GraduationCap",
     },
     {
@@ -67,22 +68,22 @@ export const portfolioData = {
   // Section 2: Courses & Technologies Learned
   courses: [
     {
-      id: "java",
-      title: "Java",
-      subtitle: "Core Syntax & OOP Architecture",
+      id: "flutter",
+      title: "Flutter",
+      subtitle: "Cross-Platform Mobile Engine",
       description:
-        "Gained a firm grasp on Object-Oriented Programming (OOP), class inheritance, memory management, and structured application logic.",
+        "Architecting high-performance cross-platform mobile interfaces for iOS and Android with state management, custom painting, and responsive design.",
       keyConcepts: [
-        "Core Syntax & Control Flow",
-        "OOP Principles (Inheritance, Polymorphism, Encapsulation)",
-        "Data Structures & Collections Framework",
-        "Multithreading & Exception Handling Basics",
+        "Stateless & Stateful Widget Composition",
+        "Predictable State Management (BLoC & Riverpod)",
+        "Responsive & Adaptive Mobile UI Layouts",
+        "Custom Canvas Graphics & Micro-Animations",
       ],
-      iconName: "Coffee",
-      themeColor: "#E76F51",
+      iconName: "Smartphone",
+      themeColor: "#02569B",
       backgroundImageUrl:
-        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
-      logoUrl: "/assets/images/Java.png",
+        "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop",
+      logoUrl: "/assets/images/Flutter.png",
     },
     {
       id: "dart",
@@ -103,22 +104,22 @@ export const portfolioData = {
       logoUrl: "/assets/images/Dart.png",
     },
     {
-      id: "flutter",
-      title: "Flutter",
-      subtitle: "Cross-Platform Mobile Engine",
+      id: "java",
+      title: "Java",
+      subtitle: "Core Syntax & OOP Architecture",
       description:
-        "Architected high-performance cross-platform mobile interfaces for iOS and Android with state management, custom painting, and responsive design.",
+        "Gained a firm grasp on Object-Oriented Programming (OOP), class inheritance, memory management, and structured application logic.",
       keyConcepts: [
-        "Stateless & Stateful Widget Composition",
-        "Predictable State Management (BLoC & Riverpod)",
-        "Responsive & Adaptive UI Layouts",
-        "Custom Canvas Graphics & Micro-Animations",
+        "Core Syntax & Control Flow",
+        "OOP Principles (Inheritance, Polymorphism, Encapsulation)",
+        "Data Structures & Collections Framework",
+        "Multithreading & Exception Handling Basics",
       ],
-      iconName: "Smartphone",
-      themeColor: "#02569B",
+      iconName: "Coffee",
+      themeColor: "#E76F51",
       backgroundImageUrl:
-        "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop",
-      logoUrl: "/assets/images/Flutter.png",
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
+      logoUrl: "/assets/images/Java.png",
     },
     {
       id: "firebase",

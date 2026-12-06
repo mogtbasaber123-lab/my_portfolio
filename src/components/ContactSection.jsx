@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Copy, Check, Send } from 'lucide-react';
+import { Mail, Copy, Check, Send, MessageSquareText } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, WhatsappIcon, FacebookIcon } from './BrandIcons';
 
@@ -19,25 +19,15 @@ export const ContactSection = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 relative">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-accent text-xs font-semibold uppercase tracking-wider mb-3 shadow-glow">
+            <MessageSquareText className="w-3.5 h-3.5 text-secondary" />
             <span>Get In Touch</span>
           </div>
-
-          {/* Animated Rocket GIF sticker */}
-          {portfolioData.illustrations?.contactRocketGif && (
-            <div className="absolute -top-10 right-4 sm:right-24 w-12 h-12 hidden sm:block animate-bounce">
-              <img
-                src={portfolioData.illustrations.contactRocketGif}
-                alt="Rocket GIF"
-                className="w-full h-full object-contain rounded-xl"
-              />
-            </div>
-          )}
 
           <h2 className="text-3xl sm:text-4xl font-bold text-textPrimary tracking-tight">
             Let's Build Something Together
           </h2>
           <p className="mt-4 text-textSecondary text-sm sm:text-base">
-            I'm open to Junior Flutter Developer roles, internships, and collaborative software projects.
+            I'm open to Junior Flutter Developer roles, internships, and collaborative mobile software projects.
           </p>
         </div>
 
