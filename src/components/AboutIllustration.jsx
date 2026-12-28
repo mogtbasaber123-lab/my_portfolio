@@ -9,12 +9,12 @@ export const AboutIllustration = ({ className = "w-full max-w-md h-auto" }) => {
 
   if (gifSrc && !imgError) {
     return (
-      <div className={`relative flex items-center justify-center ${className}`}>
+      <div className={`relative flex items-center justify-center overflow-hidden rounded-3xl ${className}`}>
         <img
           src={gifSrc}
-          alt="About Section Animated GIF"
+          alt="Team collaborating on a web design"
           onError={() => setImgError(true)}
-          className="w-full h-auto max-h-[380px] object-contain rounded-3xl drop-shadow-md"
+          className="w-full h-auto max-h-[380px] object-contain scale-110 drop-shadow-md"
         />
       </div>
     );
