@@ -18,7 +18,7 @@ export const portfolioData = {
   // About Me Section Content
   aboutHeading: "About Me",
   aboutText:
-    "Software Engineering student at Nile University, passionate about mobile app development with Flutter & Dart. Experienced in building real-world mobile apps (Aura, Darak, Time Tracker), desktop systems (Java Swing, C# .NET), and relational databases (Oracle 21c XE, MySQL).",
+    "Cross-Platform Software Engineer and Nile University student building responsive Flutter apps. Operations Coordinator at DigiDan, organizing teams to deliver free websites for community initiatives.",
 
   education: [
     { school: "Nile University", degree: "Bachelor's in Software Engineering", year: "In Progress", type: "University" },
