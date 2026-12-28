@@ -106,7 +106,7 @@ export const Footer = () => {
 
         {/* Bottom Copyright Text */}
         <div className="text-center text-xs font-medium text-textMuted flex items-center justify-center gap-1">
-          <span>© {contact.copyrightYear || '2024'} Ali Hamza. All rights reserved.</span>
+          <span>© {contact.copyrightYear || '2024'} {portfolioData.developerName}. All rights reserved.</span>
           <Heart className="w-3.5 h-3.5 text-accent fill-accent ml-0.5" />
         </div>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lightbulb, Target, Code2, BookOpen, Users, Sparkles } from 'lucide-react';
+import { Lightbulb, Target, Code2, BookOpen, Users, Sparkles, GraduationCap } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { AboutIllustration } from './AboutIllustration';
 
@@ -37,7 +37,7 @@ export const AboutSection = () => {
             <AboutIllustration className="w-full max-w-sm lg:max-w-md" />
           </div>
 
-          {/* Right Column: Bio & 6 Trait Cards */}
+          {/* Right Column: Bio & 6 Trait Cards & Education */}
           <div className="lg:col-span-7 flex flex-col space-y-8">
             <p className="text-textSecondary text-sm sm:text-base leading-relaxed font-normal">
               {portfolioData.aboutText}
@@ -62,6 +62,26 @@ export const AboutSection = () => {
                 );
               })}
             </div>
+
+            {/* Education Cards Sub-section */}
+            <div className="pt-4 border-t border-borderLight/60">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-textMuted mb-3 flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 text-accent" />
+                <span>Education & Academic Background</span>
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {portfolioData.education.map((edu, idx) => (
+                  <div key={idx} className="p-3.5 rounded-2xl bg-surface-light/60 border border-borderLight">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent-light text-accent inline-block mb-1">
+                      {edu.type}
+                    </span>
+                    <h4 className="text-xs font-extrabold text-textPrimary">{edu.school}</h4>
+                    <p className="text-[11px] text-textSecondary">{edu.degree}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
           </div>
 
         </div>

@@ -36,12 +36,12 @@ export const Navbar = ({ activeSection, onNavigate }) => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
-        {/* LOGO "AH." */}
+        {/* LOGO "MM." */}
         <button
           onClick={() => handleLinkClick('hero')}
           className="text-2xl font-black tracking-tight text-textPrimary flex items-center group focus:outline-none"
         >
-          <span>AH</span>
+          <span>MM</span>
           <span className="w-2 h-2 rounded-full bg-accent inline-block ml-0.5 group-hover:scale-125 transition-transform" />
         </button>
 

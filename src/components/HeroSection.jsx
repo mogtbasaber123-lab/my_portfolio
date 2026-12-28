@@ -20,9 +20,9 @@ export const HeroSection = ({ onExploreProjects }) => {
               <span className="absolute bottom-0 left-0 w-8 h-1 bg-accent rounded-full -mb-1" />
             </div>
 
-            {/* Main Name Heading: "Ali Hamza" */}
+            {/* Main Name Heading: "Mogtaba Mohammed" */}
             <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-textPrimary leading-none">
-              Ali <span className="text-accent">Hamza</span>
+              {portfolioData.firstName} <span className="text-accent">{portfolioData.lastName}</span>
             </h1>
 
             {/* Subtitle */}

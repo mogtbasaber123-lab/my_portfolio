@@ -1,11 +1,14 @@
 import React from 'react';
-import { Briefcase, Laptop, User } from 'lucide-react';
+import { Briefcase, Laptop, User, Users, Award, BookOpen } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 const expIcons = {
   Briefcase: Briefcase,
   Laptop: Laptop,
   User: User,
+  Users: Users,
+  Award: Award,
+  BookOpen: BookOpen,
 };
 
 export const ExperienceSection = () => {
@@ -20,7 +23,7 @@ export const ExperienceSection = () => {
               —
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-textPrimary tracking-tight">
-              Experience
+              Experience & Volunteering
             </h2>
             <span className="absolute -top-3 left-0 w-6 h-1 bg-accent rounded-full" />
           </div>
