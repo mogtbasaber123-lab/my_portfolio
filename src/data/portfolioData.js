@@ -5,6 +5,10 @@ export const portfolioData = {
   aliasName: "Mogtaba Saber",
   title: "Junior Flutter Developer",
 
+  // Custom GIF Image URLs (Place GIF files in public/assets/images/)
+  heroGifUrl: "assets/images/hero.gif",
+  aboutGifUrl: "assets/images/about.gif",
+
   // Hero Section Content
   heroGreeting: "Hi, I'm",
   heroDescription:
