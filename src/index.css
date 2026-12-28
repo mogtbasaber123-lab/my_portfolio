@@ -5,89 +5,43 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
   }
 
   body {
-    background-color: #0A0E17;
-    color: #F8FAFC;
+    background-color: #FAF9F6;
+    color: #18181B;
     overflow-x: hidden;
   }
 }
 
-/* Glass Panel Styling */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+/* Light Glass Panel & Card Styling */
+.light-card {
+  background: #FFFFFF;
+  border: 1px solid #E8E5E0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Glass Card Clean & High Performance Styling */
-.glass-card {
-  position: relative;
-  background: rgba(18, 27, 45, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(56, 189, 248, 0.18);
-  transform: translateZ(0);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  will-change: transform, box-shadow;
+.light-card:hover {
+  border-color: #FF6B00;
+  box-shadow: 0 12px 32px -8px rgba(255, 107, 0, 0.12);
+  transform: translateY(-3px);
 }
 
-.glass-card:hover {
-  border-color: rgba(56, 189, 248, 0.5);
-  box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.25);
-  transform: translateY(-4px);
-}
-
-/* Glass Button Clean Styling */
-.glass-button {
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  backdrop-filter: blur(8px);
-  transition: all 0.2s ease;
-}
-
-.glass-button:hover {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: rgba(56, 189, 248, 0.6);
-  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.2);
-}
-
-.glass-button:active {
-  transform: scale(0.98);
-}
-
-/* Mobile Performance Optimization (< 768px) */
-@media (max-width: 768px) {
-  .glass-panel,
-  .glass-card,
-  .glass-button {
-    backdrop-filter: blur(6px) !important;
-    -webkit-backdrop-filter: blur(6px) !important;
-  }
-
-  .glass-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.2);
-  }
-}
-
-/* Custom Scrollbar */
+/* Custom Soft Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0E17;
+  background: #FAF9F6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1A2640;
+  background: #E8E5E0;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #38BDF8;
+  background: #FF6B00;
 }

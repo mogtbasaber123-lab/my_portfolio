@@ -1,16 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Code2 } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
+import { Menu, X, ArrowRight } from 'lucide-react';
 
 export const navItems = [
   { name: 'Home', sectionId: 'hero' },
-  { name: 'Education', sectionId: 'education' },
-  { name: 'Courses & Tech', sectionId: 'courses' },
-  { name: 'Books Read', sectionId: 'books' },
+  { name: 'About', sectionId: 'about' },
   { name: 'Skills', sectionId: 'skills' },
-  { name: 'Projects', sectionId: 'projects' },
-  { name: 'Volunteering', sectionId: 'volunteering' },
-  { name: 'Hobbies', sectionId: 'hobbies' },
+  { name: 'Work', sectionId: 'work' },
+  { name: 'Experience', sectionId: 'experience' },
   { name: 'Contact', sectionId: 'contact' },
 ];
 
@@ -20,11 +16,7 @@ export const Navbar = ({ activeSection, onNavigate }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -39,66 +31,59 @@ export const Navbar = ({ activeSection, onNavigate }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-surface/80 backdrop-blur-md border-b border-accent/20 py-3 shadow-lg shadow-black/20'
-          : 'bg-transparent py-5'
+          ? 'bg-background/95 backdrop-blur-md border-b border-borderLight py-4 shadow-soft'
+          : 'bg-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Logo / Name */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
+        {/* LOGO "AH." */}
         <button
           onClick={() => handleLinkClick('hero')}
-          className="flex items-center gap-3 group text-left focus:outline-none"
+          className="text-2xl font-black tracking-tight text-textPrimary flex items-center group focus:outline-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary p-0.5 flex items-center justify-center shadow-md shadow-primary/30 group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-background/90 rounded-[10px] flex items-center justify-center">
-              <Code2 className="w-5 h-5 text-accent" />
-            </div>
-          </div>
-          <div>
-            <span className="text-lg font-bold text-textPrimary tracking-tight block group-hover:text-accent transition-colors">
-              {portfolioData.developerName}
-            </span>
-            <span className="text-xs text-textSecondary font-medium hidden sm:block">
-              Flutter & Software Engineer
-            </span>
-          </div>
+          <span>AH</span>
+          <span className="w-2 h-2 rounded-full bg-accent inline-block ml-0.5 group-hover:scale-125 transition-transform" />
         </button>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-2 bg-surface/40 backdrop-blur-md px-4 py-1.5 rounded-full border border-accent/15">
+        {/* DESKTOP NAVIGATION */}
+        <nav className="hidden md:flex items-center gap-8">
           {navItems.map((item) => {
             const isActive = activeSection === item.sectionId;
             return (
               <button
                 key={item.sectionId}
                 onClick={() => handleLinkClick(item.sectionId)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
-                  isActive
-                    ? 'bg-accent/20 text-accent border border-accent/40 shadow-sm shadow-accent/10'
-                    : 'text-textSecondary hover:text-textPrimary hover:bg-surface-light/50'
+                className={`relative text-sm font-semibold transition-colors duration-200 py-1 ${
+                  isActive ? 'text-accent font-bold' : 'text-textSecondary hover:text-textPrimary'
                 }`}
               >
                 {item.name}
+                {isActive && (
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-accent rounded-full" />
+                )}
               </button>
             );
           })}
         </nav>
 
-        {/* Action Button */}
-        <div className="hidden lg:block">
+        {/* ACTION BUTTON "Let's Talk ->" */}
+        <div className="hidden md:block">
           <button
             onClick={() => handleLinkClick('contact')}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold text-xs tracking-wide shadow-md shadow-primary/30 hover:shadow-accent/40 hover:scale-105 transition-all"
+            className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-secondary text-white text-xs font-bold tracking-wide hover:bg-black hover:shadow-lg transition-all group"
           >
-            Get In Touch
+            <span>Let's Talk</span>
+            <span className="w-6 h-6 rounded-full bg-accent flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+              <ArrowRight className="w-3.5 h-3.5 text-white" />
+            </span>
           </button>
         </div>
 
-        {/* Mobile menu toggle button */}
-        <div className="lg:hidden flex items-center">
+        {/* MOBILE MENU TRIGGER */}
+        <div className="md:hidden flex items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl bg-surface/80 border border-accent/20 text-textPrimary hover:text-accent focus:outline-none"
+            className="p-2 rounded-xl bg-surface border border-borderLight text-textPrimary hover:text-accent focus:outline-none"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -106,33 +91,35 @@ export const Navbar = ({ activeSection, onNavigate }) => {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* MOBILE DRAWER */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-surface/95 backdrop-blur-xl border-b border-accent/20 px-4 pt-3 pb-6 shadow-2xl transition-all">
-          <div className="flex flex-col gap-2 max-w-md mx-auto">
+        <div className="md:hidden bg-surface border-b border-borderLight px-6 pt-4 pb-6 shadow-xl">
+          <div className="flex flex-col gap-3">
             {navItems.map((item) => {
               const isActive = activeSection === item.sectionId;
               return (
                 <button
                   key={item.sectionId}
                   onClick={() => handleLinkClick(item.sectionId)}
-                  className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-between ${
+                  className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                     isActive
-                      ? 'bg-accent/20 text-accent border border-accent/40'
-                      : 'text-textSecondary hover:text-textPrimary hover:bg-surface-light/60'
+                      ? 'bg-accent/10 text-accent border border-accent/20 font-bold'
+                      : 'text-textSecondary hover:text-textPrimary hover:bg-surface-light'
                   }`}
                 >
-                  <span>{item.name}</span>
-                  {isActive && <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />}
+                  {item.name}
                 </button>
               );
             })}
-            <div className="pt-3 mt-2 border-t border-accent/10">
+            <div className="pt-2 border-t border-borderLight">
               <button
                 onClick={() => handleLinkClick('contact')}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold text-sm shadow-lg text-center"
+                className="w-full py-3 rounded-full bg-secondary text-white font-bold text-xs flex items-center justify-center gap-2"
               >
-                Get In Touch
+                <span>Let's Talk</span>
+                <span className="w-5 h-5 rounded-full bg-accent flex items-center justify-center">
+                  <ArrowRight className="w-3 h-3 text-white" />
+                </span>
               </button>
             </div>
           </div>

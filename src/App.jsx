@@ -1,16 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar, navItems } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { EducationSection } from './components/EducationSection';
-import { CoursesSection } from './components/CoursesSection';
-import { BooksSection } from './components/BooksSection';
+import { AboutSection } from './components/AboutSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { VolunteeringSection } from './components/VolunteeringSection';
-import { HobbiesSection } from './components/HobbiesSection';
-import { ContactSection } from './components/ContactSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { ProcessSection } from './components/ProcessSection';
 import { Footer } from './components/Footer';
-import { DeveloperCLIBar } from './components/DeveloperCLIBar';
 
 export function App() {
   const [activeSection, setActiveSection] = useState('hero');
@@ -22,11 +18,6 @@ export function App() {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
-  };
-
-  const scrollToTop = () => {
-    setActiveSection('hero');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Intersection Observer to highlight active navbar section during scroll
@@ -57,57 +48,30 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-background text-textPrimary selection:bg-accent selection:text-background">
+    <div className="min-h-screen bg-background text-textPrimary selection:bg-accent selection:text-white font-sans antialiased">
+      {/* 1. Navbar */}
+      <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-      {/* Decorative Background Glowing Gradient Orbs matching Flutter HomeScreen */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[-100px] left-[-100px] w-[500px] h-[500px] rounded-full bg-primary/15 blur-[120px]" />
-        <div className="absolute top-[1200px] right-[-150px] w-[600px] h-[600px] rounded-full bg-secondary/10 blur-[150px]" />
-        <div className="absolute bottom-[300px] left-[-100px] w-[500px] h-[500px] rounded-full bg-accent-purple/10 blur-[130px]" />
-      </div>
+      {/* 2. Hero Section */}
+      <HeroSection onExploreProjects={() => scrollToSection('work')} />
 
-      {/* Main Content Layer */}
-      <div className="relative z-10">
-        {/* Sticky Navbar */}
-        <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
+      {/* 3. About Section */}
+      <AboutSection />
 
-        {/* 1. Hero Section */}
-        <HeroSection
-          onExploreProjects={() => scrollToSection('projects')}
-          onContact={() => scrollToSection('contact')}
-        />
+      {/* 4. Skills Section */}
+      <SkillsSection />
 
-        {/* 2. Education Section */}
-        <EducationSection />
+      {/* 5. Projects Section (Selected Work) */}
+      <ProjectsSection />
 
-        {/* 3. Courses & Technologies Section */}
-        <CoursesSection />
+      {/* 6. Experience Section */}
+      <ExperienceSection />
 
-        {/* 4. Books Read Section */}
-        <BooksSection />
+      {/* 7. Process Section (My Process) */}
+      <ProcessSection />
 
-        {/* 5. Skills Section */}
-        <SkillsSection />
-
-        {/* 6. Projects Showcase Section */}
-        <ProjectsSection />
-
-        {/* 7. Volunteering & Leadership Section */}
-        <VolunteeringSection />
-
-        {/* 8. Hobbies & Interests Section */}
-        <HobbiesSection />
-
-        {/* 9. Contact Section */}
-        <ContactSection />
-
-        {/* Floating Developer Interactive CLI Terminal Bar */}
-        <DeveloperCLIBar onNavigate={scrollToSection} />
-
-        {/* Footer */}
-        <Footer onScrollToTop={scrollToTop} />
-      </div>
-
+      {/* 8. Contact & Footer */}
+      <Footer />
     </div>
   );
 }
