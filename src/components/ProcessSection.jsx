@@ -1,71 +1,59 @@
 import React from 'react';
-import { Search, Pencil, Code2, Rocket, TrendingUp } from 'lucide-react';
+import { Search, Pencil, Code, Rocket, TrendingUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-const processIcons = {
+const iconMap = {
   Search: Search,
   Pencil: Pencil,
-  Code: Code2,
+  Code: Code,
   Rocket: Rocket,
   TrendingUp: TrendingUp,
 };
 
 export const ProcessSection = () => {
   return (
-    <section id="process" className="py-16 md:py-24 bg-background border-t border-borderLight/40">
+    <section id="process" className="py-20 md:py-28 bg-background relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-
         {/* Section Heading */}
-        <div className="mb-12">
-          <div className="relative inline-block">
-            <span className="text-[#FF6B00] font-bold text-lg md:text-xl block -mb-1">
-              —
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-textPrimary tracking-tight">
-              My Process
-            </h2>
-            <span className="absolute -top-3 left-0 w-6 h-1 bg-accent rounded-full" />
-          </div>
+        <div className="space-y-2 mb-16">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-textPrimary tracking-tight">
+            My Process
+          </h2>
+          <div className="w-10 h-1 bg-accent rounded-full" />
         </div>
 
-        {/* 5 Step Nodes Grid with Dashed Line */}
-        <div className="relative">
-          {/* Dashed line on desktop */}
-          <div className="hidden lg:block absolute top-10 left-12 right-12 h-0.5 border-t-2 border-dashed border-accent/20 z-0" />
-
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
-            {portfolioData.processSteps.map((step) => {
-              const IconComponent = processIcons[step.icon] || Search;
-              return (
-                <div
-                  key={step.step}
-                  className="bg-surface border border-borderLight rounded-3xl p-5 flex flex-col items-center text-center shadow-soft hover:shadow-card hover:border-accent/40 transition-all group"
-                >
-                  {/* Icon Circle */}
-                  <div className="w-12 h-12 rounded-2xl bg-accent-light border border-accent/20 flex items-center justify-center text-accent group-hover:scale-110 transition-transform mb-3">
-                    <IconComponent className="w-5 h-5" />
-                  </div>
-
-                  {/* Step Number */}
-                  <span className="text-xs font-black text-textMuted uppercase tracking-wider mb-1">
-                    {step.step}
-                  </span>
-
-                  {/* Title */}
-                  <h3 className="text-sm font-extrabold text-textPrimary group-hover:text-accent transition-colors mb-1.5">
-                    {step.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-[11px] text-textSecondary leading-relaxed">
-                    {step.description}
-                  </p>
+        {/* 5 Process Steps Horizontal Flow */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 relative">
+          {portfolioData.processSteps.map((item, index) => {
+            const IconComponent = iconMap[item.icon] || Search;
+            return (
+              <div
+                key={index}
+                className="flex flex-col items-center text-center p-5 rounded-3xl bg-surface-card border border-borderLight shadow-card hover:border-accent hover:shadow-soft transition-all group"
+              >
+                {/* Icon Circle */}
+                <div className="w-12 h-12 rounded-full bg-white border border-borderLight flex items-center justify-center text-textPrimary mb-3 group-hover:border-accent group-hover:text-accent shadow-sm transition-colors">
+                  <IconComponent className="w-5 h-5" />
                 </div>
-              );
-            })}
-          </div>
-        </div>
 
+                {/* Step Number */}
+                <span className="text-xs font-bold text-accent mb-1">
+                  {item.step}
+                </span>
+
+                {/* Step Title */}
+                <h3 className="text-base font-bold text-textPrimary mb-1">
+                  {item.title}
+                </h3>
+
+                {/* Step Description */}
+                <p className="text-textSecondary text-xs leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

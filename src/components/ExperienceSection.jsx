@@ -1,75 +1,65 @@
 import React from 'react';
-import { Briefcase, Laptop, User, Users, Award, BookOpen } from 'lucide-react';
+import { Briefcase, Laptop, User } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-const expIcons = {
+const iconMap = {
   Briefcase: Briefcase,
   Laptop: Laptop,
   User: User,
-  Users: Users,
-  Award: Award,
-  BookOpen: BookOpen,
 };
 
 export const ExperienceSection = () => {
   return (
-    <section id="experience" className="py-16 md:py-24 bg-background border-t border-borderLight/40">
+    <section id="experience" className="py-20 md:py-28 bg-background relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-
         {/* Section Heading */}
-        <div className="mb-12">
-          <div className="relative inline-block">
-            <span className="text-[#FF6B00] font-bold text-lg md:text-xl block -mb-1">
-              —
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-textPrimary tracking-tight">
-              Experience & Volunteering
-            </h2>
-            <span className="absolute -top-3 left-0 w-6 h-1 bg-accent rounded-full" />
-          </div>
+        <div className="space-y-2 mb-16">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-textPrimary tracking-tight">
+            Experience
+          </h2>
+          <div className="w-10 h-1 bg-accent rounded-full" />
         </div>
 
-        {/* 3-Column Timeline Sequence */}
-        <div className="relative">
-          {/* Dashed Connecting Line for Desktop */}
-          <div className="hidden md:block absolute top-10 left-12 right-12 h-0.5 border-t-2 border-dashed border-accent/30 z-0" />
+        {/* Horizontal Timeline Grid connected with dotted line */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          {/* Connector line on desktop */}
+          <div className="hidden md:block absolute top-6 left-12 right-12 h-0.5 border-t-2 border-dashed border-accent/30 -z-0" />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-            {portfolioData.experience.map((item) => {
-              const IconComponent = expIcons[item.icon] || Briefcase;
-              return (
-                <div
-                  key={item.id}
-                  className="bg-surface border border-borderLight rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-soft hover:shadow-card hover:border-accent/40 transition-all group"
-                >
-                  {/* Circle Icon Badge */}
-                  <div className="w-14 h-14 rounded-2xl bg-white border-2 border-borderLight flex items-center justify-center text-textPrimary shadow-soft group-hover:border-accent group-hover:bg-accent-light group-hover:text-accent transition-all mb-4">
-                    <IconComponent className="w-6 h-6" />
-                  </div>
-
-                  {/* Period Tag */}
-                  <span className="inline-block px-3 py-1 rounded-full bg-accent-light text-accent text-xs font-extrabold mb-3">
-                    {item.period}
-                  </span>
-
-                  {/* Role Title & Company */}
-                  <h3 className="text-lg font-extrabold text-textPrimary group-hover:text-accent transition-colors mb-0.5">
-                    {item.role}
-                  </h3>
-                  <h4 className="text-xs font-semibold text-textMuted mb-3">
-                    {item.company}
-                  </h4>
-
-                  {/* Description */}
-                  <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">
-                    {item.description}
-                  </p>
+          {portfolioData.experience.map((exp, index) => {
+            const IconComponent = iconMap[exp.icon] || Briefcase;
+            return (
+              <div
+                key={exp.id}
+                className="relative z-10 flex flex-col items-center md:items-start text-center md:text-left bg-white p-6 rounded-3xl border border-borderLight shadow-card hover:border-accent hover:shadow-soft transition-all"
+              >
+                {/* Step Icon pill */}
+                <div className="w-12 h-12 rounded-2xl bg-secondary text-white flex items-center justify-center shadow-md mb-4 shrink-0">
+                  <IconComponent className="w-5 h-5 text-accent" />
                 </div>
-              );
-            })}
-          </div>
-        </div>
 
+                {/* Date Badge */}
+                <span className="text-xs font-bold text-accent bg-accent/10 px-3 py-1 rounded-full mb-2">
+                  {exp.period}
+                </span>
+
+                {/* Role Title */}
+                <h3 className="text-lg font-bold text-textPrimary">
+                  {exp.role}
+                </h3>
+
+                {/* Company Name */}
+                <span className="text-xs font-bold text-textMuted uppercase tracking-wider mb-3 block">
+                  {exp.company}
+                </span>
+
+                {/* Description */}
+                <p className="text-textSecondary text-xs sm:text-sm leading-relaxed">
+                  {exp.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

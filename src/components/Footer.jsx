@@ -1,115 +1,109 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Heart } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, TwitterIcon, MailIcon } from './BrandIcons';
 
 export const Footer = () => {
-  const { contact } = portfolioData;
-
   return (
-    <footer id="contact" className="py-16 md:py-24 bg-background border-t border-borderLight/40">
+    <footer id="contact" className="py-16 bg-background">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-
-        {/* Contact Callout Card */}
-        <div className="bg-surface-warm border border-borderLight rounded-3xl p-8 sm:p-12 mb-12 shadow-soft">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-            {/* Left Side: Callout Heading */}
-            <div className="lg:col-span-5">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-textPrimary leading-tight">
-                {contact.headingPart1} <br className="hidden sm:block" />
-                <span className="relative inline-block">
-                  {contact.headingPart2}
+        {/* Main Soft Beige Banner Box */}
+        <div className="rounded-3xl bg-surface-warm border border-borderLight p-8 sm:p-12 lg:p-16 shadow-soft">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Headline */}
+            <div className="lg:col-span-5 space-y-2">
+              <h2 className="text-3xl sm:text-4xl xl:text-5xl font-black text-textPrimary leading-tight tracking-tight">
+                {portfolioData.contact.headingPart1} <br />
+                <span className="text-accent relative inline-block">
+                  {portfolioData.contact.headingPart2}
                   <span className="absolute bottom-0 left-0 w-full h-1 bg-accent rounded-full -mb-1" />
                 </span>
               </h2>
             </div>
 
-            {/* Middle Column: Contact Info List */}
-            <div className="lg:col-span-4 space-y-3.5 border-t lg:border-t-0 lg:border-l border-borderLight/60 pt-6 lg:pt-0 lg:pl-8">
+            {/* Center Contact Info */}
+            <div className="lg:col-span-4 space-y-4 text-xs sm:text-sm font-semibold text-textPrimary">
               <a
-                href={`mailto:${contact.email}`}
-                className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-textSecondary hover:text-accent transition-colors"
+                href={`mailto:${portfolioData.contact.email}`}
+                className="flex items-center gap-3 hover:text-accent transition-colors"
               >
-                <div className="w-8 h-8 rounded-full bg-accent-light flex items-center justify-center text-accent shrink-0">
+                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-accent shadow-sm">
                   <Mail className="w-4 h-4" />
                 </div>
-                <span>{contact.email}</span>
+                <span>{portfolioData.contact.email}</span>
               </a>
 
               <a
-                href={`tel:${contact.phone}`}
-                className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-textSecondary hover:text-accent transition-colors"
+                href={`tel:${portfolioData.contact.phone}`}
+                className="flex items-center gap-3 hover:text-accent transition-colors"
               >
-                <div className="w-8 h-8 rounded-full bg-accent-light flex items-center justify-center text-accent shrink-0">
+                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-accent shadow-sm">
                   <Phone className="w-4 h-4" />
                 </div>
-                <span>{contact.phone}</span>
+                <span>{portfolioData.contact.phone}</span>
               </a>
 
-              <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-textSecondary">
-                <div className="w-8 h-8 rounded-full bg-accent-light flex items-center justify-center text-accent shrink-0">
+              <div className="flex items-center gap-3 text-textSecondary">
+                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-accent shadow-sm">
                   <MapPin className="w-4 h-4" />
                 </div>
-                <span>{contact.location}</span>
+                <span>{portfolioData.contact.location}</span>
               </div>
             </div>
 
-            {/* Right Column: Social Profiles */}
-            <div className="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-borderLight/60 pt-6 lg:pt-0 lg:pl-8 flex flex-col justify-center">
-              <span className="text-xs font-bold text-textPrimary mb-3 block">
+            {/* Right Let's Connect & Social Buttons */}
+            <div className="lg:col-span-3 flex flex-col items-start lg:items-end space-y-3">
+              <span className="text-xs font-bold text-textPrimary uppercase tracking-wider">
                 Let's Connect
               </span>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <a
-                  href={contact.githubUrl}
+                  href={portfolioData.contact.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white border border-borderLight flex items-center justify-center text-textPrimary hover:border-accent hover:text-accent hover:-translate-y-0.5 shadow-soft transition-all"
+                  className="w-10 h-10 rounded-xl bg-white border border-borderLight flex items-center justify-center text-textPrimary hover:text-accent hover:border-accent transition-all shadow-sm"
                   aria-label="GitHub"
                 >
                   <GithubIcon className="w-4 h-4" />
                 </a>
 
                 <a
-                  href={contact.linkedinUrl}
+                  href={portfolioData.contact.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white border border-borderLight flex items-center justify-center text-textPrimary hover:border-accent hover:text-accent hover:-translate-y-0.5 shadow-soft transition-all"
+                  className="w-10 h-10 rounded-xl bg-white border border-borderLight flex items-center justify-center text-textPrimary hover:text-accent hover:border-accent transition-all shadow-sm"
                   aria-label="LinkedIn"
                 >
                   <LinkedinIcon className="w-4 h-4" />
                 </a>
 
                 <a
-                  href={contact.twitterUrl}
+                  href={portfolioData.contact.twitterUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white border border-borderLight flex items-center justify-center text-textPrimary hover:border-accent hover:text-accent hover:-translate-y-0.5 shadow-soft transition-all"
+                  className="w-10 h-10 rounded-xl bg-white border border-borderLight flex items-center justify-center text-textPrimary hover:text-accent hover:border-accent transition-all shadow-sm"
                   aria-label="Twitter"
                 >
                   <TwitterIcon className="w-4 h-4" />
                 </a>
 
                 <a
-                  href={`mailto:${contact.email}`}
-                  className="w-10 h-10 rounded-xl bg-white border border-borderLight flex items-center justify-center text-textPrimary hover:border-accent hover:text-accent hover:-translate-y-0.5 shadow-soft transition-all"
+                  href={`mailto:${portfolioData.contact.email}`}
+                  className="w-10 h-10 rounded-xl bg-white border border-borderLight flex items-center justify-center text-textPrimary hover:text-accent hover:border-accent transition-all shadow-sm"
                   aria-label="Email"
                 >
                   <MailIcon className="w-4 h-4" />
                 </a>
               </div>
             </div>
-
           </div>
         </div>
 
-        {/* Bottom Copyright Text */}
-        <div className="text-center text-xs font-medium text-textMuted flex items-center justify-center gap-1">
-          <span>© {contact.copyrightYear || '2024'} {portfolioData.developerName}. All rights reserved.</span>
-          <Heart className="w-3.5 h-3.5 text-accent fill-accent ml-0.5" />
+        {/* Copyright Sub-Footer Bar */}
+        <div className="pt-8 text-center text-xs font-medium text-textMuted flex items-center justify-center gap-1">
+          <span>© {portfolioData.contact.copyrightYear} {portfolioData.developerName}. All rights reserved.</span>
+          <span className="text-red-500">❤️</span>
         </div>
-
       </div>
     </footer>
   );
