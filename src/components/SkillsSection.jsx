@@ -1,5 +1,6 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolioData';
+import { getAssetUrl } from '../utils/getAssetUrl';
 
 export const SkillsSection = () => {
   return (
@@ -13,22 +14,33 @@ export const SkillsSection = () => {
           <div className="w-10 h-1 bg-accent rounded-full" />
         </div>
 
-        {/* 9 Skill Cards Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-4">
+        {/* 5 Technology Logo Cards Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 max-w-5xl">
           {portfolioData.skills.map((skill, index) => (
             <div
               key={index}
-              className="flex flex-col items-center justify-center p-5 rounded-2xl bg-white border border-borderLight shadow-card hover:border-accent hover:shadow-soft hover:-translate-y-1 transition-all group"
+              className="flex flex-col items-center justify-center p-6 rounded-3xl bg-white border border-borderLight shadow-card hover:border-accent hover:shadow-soft hover:-translate-y-1.5 transition-all group"
             >
-              {/* Skill Icon / Tag badge */}
-              <div className="w-12 h-12 rounded-xl bg-surface-light flex items-center justify-center text-textPrimary text-lg font-black mb-3 group-hover:bg-accent/10 group-hover:text-accent transition-colors">
-                {skill.tag}
+              {/* Technology Logo Image Container */}
+              <div className="w-20 h-20 rounded-2xl bg-surface-light p-3 flex items-center justify-center mb-4 group-hover:bg-accent/10 transition-colors">
+                <img
+                  src={getAssetUrl(skill.logoUrl)}
+                  alt={skill.name}
+                  className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
+                />
               </div>
 
-              {/* Skill Name */}
-              <span className="text-xs sm:text-sm font-bold text-textPrimary text-center">
+              {/* Technology Name */}
+              <span className="text-sm font-bold text-textPrimary text-center mb-1">
                 {skill.name}
               </span>
+
+              {/* Technology Description Subtitle */}
+              {skill.description && (
+                <span className="text-[11px] font-medium text-textMuted text-center">
+                  {skill.description}
+                </span>
+              )}
             </div>
           ))}
         </div>

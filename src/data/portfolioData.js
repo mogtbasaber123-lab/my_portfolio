@@ -35,17 +35,13 @@ export const portfolioData = {
     { title: "Curious Mind", icon: "Sparkles" },
   ],
 
-  // Skills & Technologies Section
+  // Skills & Technologies Section (Only technologies with image files in public/assets/images/)
   skills: [
-    { name: "Flutter", tag: "📱" },
-    { name: "Dart", tag: "🎯" },
-    { name: "Firebase", tag: "🔥" },
-    { name: "Hive & Storage", tag: "📦" },
-    { name: "Java (Swing)", tag: "☕" },
-    { name: "C# .NET", tag: "⚡" },
-    { name: "PHP & MySQL", tag: "🐘" },
-    { name: "Oracle 21c XE", tag: "🗄️" },
-    { name: "Git & GitHub", tag: "🐙" },
+    { name: "Flutter", logoUrl: "/assets/images/Flutter.png", description: "Cross-Platform Engine" },
+    { name: "Dart", logoUrl: "/assets/images/Dart.png", description: "Sound Null-Safe Language" },
+    { name: "Firebase", logoUrl: "/assets/images/Firebase.png", description: "Cloud Database & Auth" },
+    { name: "Hive", logoUrl: "/assets/images/Hive.png", description: "Ultra-Fast Local NoSQL" },
+    { name: "Java", logoUrl: "/assets/images/Java.png", description: "Core OOP & Desktop GUI" },
   ],
 
   // Selected Work Projects Section
