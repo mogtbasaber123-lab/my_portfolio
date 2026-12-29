@@ -6,7 +6,7 @@ export const portfolioData = {
   title: "Junior Flutter Developer",
 
   // Custom GIF Image URLs (Place GIF files in public/assets/images/)
-  heroGifUrl: "assets/images/hero.gif",
+  heroGifUrl: "assets/images/hero.gif?v=2",
   aboutGifUrl: "assets/images/about.gif",
 
   // Hero Section Content
