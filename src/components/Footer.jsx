@@ -5,7 +5,7 @@ import { GithubIcon, LinkedinIcon, TwitterIcon, MailIcon } from './BrandIcons';
 
 export const Footer = () => {
   return (
-    <footer id="contact" className="py-16 bg-background">
+    <footer id="contact" className="py-16 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Main Soft Beige Banner Box */}
         <div className="rounded-3xl bg-surface-warm border border-borderLight p-8 sm:p-12 lg:p-16 shadow-soft">

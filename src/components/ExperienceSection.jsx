@@ -11,7 +11,7 @@ const iconMap = {
 
 export const ExperienceSection = () => {
   return (
-    <section id="experience" className="py-20 md:py-28 bg-background relative">
+    <section id="experience" className="py-20 md:py-28 bg-transparent relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Heading */}
         <div className="space-y-2 mb-16">

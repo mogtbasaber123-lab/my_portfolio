@@ -48,7 +48,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-textPrimary selection:bg-accent selection:text-white font-sans antialiased">
+    <div className="min-h-screen bg-transparent text-textPrimary selection:bg-accent selection:text-white font-sans antialiased">
       {/* 1. Navbar */}
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 

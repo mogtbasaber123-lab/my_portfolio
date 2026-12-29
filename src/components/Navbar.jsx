@@ -93,15 +93,22 @@ export const Navbar = ({ activeSection, onNavigate }) => {
 
       {/* MOBILE DRAWER */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-surface border-b border-borderLight px-6 pt-4 pb-6 shadow-xl">
-          <div className="flex flex-col gap-3">
+        <>
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setMobileMenuOpen(false)}
+            className="md:hidden fixed inset-0 bg-secondary/10 backdrop-blur-[2px] z-40"
+          />
+          <div className="md:hidden absolute top-full left-4 right-4 mt-3 rounded-3xl bg-surface/95 backdrop-blur-xl border border-borderLight px-4 pt-4 pb-5 shadow-2xl z-50">
+          <div className="grid grid-cols-2 gap-2">
             {navItems.map((item) => {
               const isActive = activeSection === item.sectionId;
               return (
                 <button
                   key={item.sectionId}
                   onClick={() => handleLinkClick(item.sectionId)}
-                  className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                  className={`w-full text-center px-3 py-3 rounded-2xl text-sm font-semibold transition-all ${
                     isActive
                       ? 'bg-accent/10 text-accent border border-accent/20 font-bold'
                       : 'text-textSecondary hover:text-textPrimary hover:bg-surface-light'
@@ -111,7 +118,7 @@ export const Navbar = ({ activeSection, onNavigate }) => {
                 </button>
               );
             })}
-            <div className="pt-2 border-t border-borderLight">
+            <div className="col-span-2 pt-2 border-t border-borderLight">
               <button
                 onClick={() => handleLinkClick('contact')}
                 className="w-full py-3 rounded-full bg-secondary text-white font-bold text-xs flex items-center justify-center gap-2"
@@ -123,7 +130,8 @@ export const Navbar = ({ activeSection, onNavigate }) => {
               </button>
             </div>
           </div>
-        </div>
+          </div>
+        </>
       )}
     </header>
   );

@@ -7,7 +7,7 @@ export const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section id="work" className="py-20 md:py-28 bg-background relative">
+    <section id="work" className="py-20 md:py-28 bg-transparent relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Top Header Bar */}
         <div className="flex items-end justify-between mb-12">
