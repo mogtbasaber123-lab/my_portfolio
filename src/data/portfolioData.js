@@ -90,6 +90,8 @@ export const portfolioData = {
       company: "DigiDan Initiative",
       description: "Organizing teams to deliver free websites for community initiatives.",
       icon: "Users",
+      logoUrl: "/assets/images/DigiDan-logo.jpg",
+      websiteUrl: "https://digidan.org",
     },
   ],
 

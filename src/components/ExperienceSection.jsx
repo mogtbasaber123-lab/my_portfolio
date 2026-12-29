@@ -1,6 +1,7 @@
 import React from 'react';
-import { Briefcase, Laptop, User } from 'lucide-react';
+import { Briefcase, ExternalLink, Laptop, User } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { getAssetUrl } from '../utils/getAssetUrl';
 
 const iconMap = {
   Briefcase: Briefcase,
@@ -32,9 +33,17 @@ export const ExperienceSection = () => {
                 key={exp.id}
                 className="relative z-10 flex flex-col items-center md:items-start text-center md:text-left bg-white p-6 rounded-3xl border border-borderLight shadow-card hover:border-accent hover:shadow-soft transition-all"
               >
-                {/* Step Icon pill */}
-                <div className="w-12 h-12 rounded-2xl bg-secondary text-white flex items-center justify-center shadow-md mb-4 shrink-0">
-                  <IconComponent className="w-5 h-5 text-accent" />
+                {/* Initiative Logo or fallback icon */}
+                <div className="w-12 h-12 rounded-2xl bg-secondary text-white flex items-center justify-center shadow-md mb-4 shrink-0 overflow-hidden">
+                  {exp.logoUrl ? (
+                    <img
+                      src={getAssetUrl(exp.logoUrl)}
+                      alt={`${exp.company} logo`}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <IconComponent className="w-5 h-5 text-accent" />
+                  )}
                 </div>
 
                 {/* Date Badge */}
@@ -56,6 +65,18 @@ export const ExperienceSection = () => {
                 <p className="text-textSecondary text-xs sm:text-sm leading-relaxed">
                   {exp.description}
                 </p>
+
+                {exp.websiteUrl && (
+                  <a
+                    href={exp.websiteUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:text-secondary transition-colors"
+                  >
+                    digidan.org
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
             );
           })}
