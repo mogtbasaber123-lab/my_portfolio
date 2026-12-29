@@ -14,7 +14,7 @@ export const HeroIllustration = ({ className = "w-full max-w-lg h-auto" }) => {
           src={gifSrc}
           alt="Developer working on a laptop"
           onError={() => setImgError(true)}
-          className="w-full h-auto max-h-[420px] object-contain scale-110 drop-shadow-md"
+          className="w-full h-auto max-h-[420px] object-contain scale-110 drop-shadow-md mix-blend-multiply"
         />
       </div>
     );

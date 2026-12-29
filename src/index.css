@@ -11,16 +11,16 @@
   body {
     background-color: #FAF9F6;
     background-image:
-      linear-gradient(rgba(24, 24, 27, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(24, 24, 27, 0.035) 1px, transparent 1px),
-      linear-gradient(rgba(24, 24, 27, 0.018) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(24, 24, 27, 0.018) 1px, transparent 1px);
-    background-size: 24px 24px, 24px 24px, 6px 6px, 6px 6px;
+      linear-gradient(rgba(24, 24, 27, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(24, 24, 27, 0.022) 1px, transparent 1px),
+      linear-gradient(rgba(24, 24, 27, 0.010) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(24, 24, 27, 0.010) 1px, transparent 1px);
+    background-size: 32px 32px, 32px 32px, 8px 8px, 8px 8px;
     background-position: 0 0;
     background-attachment: fixed;
     color: #18181B;
     overflow-x: hidden;
-    animation: graph-paper-drift 18s linear infinite;
+    animation: graph-paper-drift 32s linear infinite;
   }
 }
 
@@ -29,7 +29,7 @@
     background-position: 0 0, 0 0, 0 0, 0 0;
   }
   to {
-    background-position: 24px 24px, 24px 24px, 6px 6px, 6px 6px;
+    background-position: 32px 32px, 32px 32px, 8px 8px, 8px 8px;
   }
 }
 
