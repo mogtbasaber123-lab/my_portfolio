@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lightbulb, Target, Code2, BookOpen, Users, Sparkles } from 'lucide-react';
+import { Lightbulb, Target, Code2, BookOpen, Users, Brain } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { AboutIllustration } from './AboutIllustration';
 
@@ -9,7 +9,7 @@ const iconMap = {
   Code2: Code2,
   BookOpen: BookOpen,
   Users: Users,
-  Sparkles: Sparkles,
+  Brain: Brain,
 };
 
 export const AboutSection = () => {

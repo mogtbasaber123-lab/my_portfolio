@@ -32,7 +32,7 @@ export const portfolioData = {
     { title: "Clean Code Advocate", icon: "Code2" },
     { title: "Always Learning", icon: "BookOpen" },
     { title: "Team Player", icon: "Users" },
-    { title: "Curious Mind", icon: "Sparkles" },
+    { title: "Curious Mind", icon: "Brain" },
   ],
 
   // Skills & Technologies Section (Only technologies with image files in public/assets/images/)
@@ -134,10 +134,10 @@ export const portfolioData = {
     headingPart1: "Let's build something",
     headingPart2: "impactful together.",
     email: "eng.mogtaba.saber@gmail.com",
-    phone: "Available upon request",
+    phone: "+249101299330",
     location: "Nile University • Sudan",
     githubUrl: "https://github.com/mogtbasaber123-lab",
-    linkedinUrl: "https://linkedin.com",
+    linkedinUrl: "https://www.linkedin.com/in/mogtaba-saber-135304383",
     twitterUrl: "https://twitter.com",
     copyrightYear: "2024",
   },
