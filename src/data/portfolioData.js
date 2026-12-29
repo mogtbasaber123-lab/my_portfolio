@@ -135,7 +135,7 @@ export const portfolioData = {
     headingPart2: "impactful together.",
     email: "eng.mogtaba.saber@gmail.com",
     phone: "+249101299330",
-    location: "Nile University • Sudan",
+    location: "Khartoum State • Sudan",
     githubUrl: "https://github.com/mogtbasaber123-lab",
     linkedinUrl: "https://www.linkedin.com/in/mogtaba-saber-135304383",
     twitterUrl: "https://twitter.com",
