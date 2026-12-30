@@ -85,7 +85,7 @@ export const portfolioData = {
   experience: [
     {
       id: "exp-digidan",
-      period: "2024 - Present",
+      period: "2026 - Present",
       role: "Operations Coordinator",
       company: "DigiDan Initiative",
       description: "Organizing teams to deliver free websites for community initiatives.",
@@ -139,6 +139,6 @@ export const portfolioData = {
     githubUrl: "https://github.com/mogtbasaber123-lab",
     linkedinUrl: "https://www.linkedin.com/in/mogtaba-saber-135304383",
     twitterUrl: "https://twitter.com",
-    copyrightYear: "2024",
+    copyrightYear: "2026",
   },
 };
